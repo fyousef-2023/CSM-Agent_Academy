@@ -12,10 +12,8 @@
   .page-header h1 { font-size: 20px; font-weight: 600; margin-bottom: 4px; }
   .page-header p  { font-size: 12px; opacity: .75; }
   .map-wrap { width: 100%; max-width: 900px; margin: 32px auto; padding: 0 16px; }
-  .hub { background: #653165; color: #fff; border-radius: 16px; padding: 14px 24px; text-align: center; width: 220px; margin: 0 auto; position: relative; z-index: 2; box-shadow: 0 2px 12px rgba(101,49,101,.25); }
-  .hub-title { font-size: 15px; font-weight: 700; }
-  .svg-connector { display: block; width: 100%; height: 60px; overflow: visible; }
-  .branches { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .branches { display: flex; justify-content: center; gap: 24px; }
+  .branch-zone { width: 100%; max-width: 420px; }
   .branch-zone { background: #fff; border-radius: 14px; border: 0.5px solid #e0dde8; overflow: hidden; }
   .branch-head { padding: 10px 14px; color: #fff; display: flex; align-items: center; gap: 8px; }
   .branch-head .icon  { font-size: 15px; }
@@ -57,23 +55,9 @@
   <p> اكاديمية موظف نجاح العملاء </p>
 </div>
 <div class="map-wrap">
-  <div class="hub">
-    <div class="hub-title">QA — CSM Drive</div>
-  </div>
-  <svg class="svg-connector" viewBox="0 0 800 60" preserveAspectRatio="none">
-    <line x1="400" y1="0"  x2="400" y2="30" stroke="#bbb" stroke-width="1.5"/>
-    <line x1="160" y1="30" x2="640" y2="30" stroke="#bbb" stroke-width="1.5"/>
-    <line x1="160" y1="30" x2="160" y2="60" stroke="#bbb" stroke-width="1.5"/>
-    <line x1="320" y1="30" x2="320" y2="60" stroke="#bbb" stroke-width="1.5"/>
-    <line x1="480" y1="30" x2="480" y2="60" stroke="#bbb" stroke-width="1.5"/>
-    <line x1="640" y1="30" x2="640" y2="60" stroke="#bbb" stroke-width="1.5"/>
-    <line x1="160" y1="30" x2="60"  y2="30" stroke="#bbb" stroke-width="1.5" stroke-dasharray="3,2"/>
-    <line x1="60"  y1="30" x2="60"  y2="60" stroke="#bbb" stroke-width="1.5"/>
-  </svg>
 
   <div class="branches">
 
-   
     <!-- أكاديمية -->
     <div class="branch-zone b-acad">
       <div class="branch-head">
@@ -121,7 +105,6 @@
       </div>
     </div>
 
-   
   </div>
 
   <div class="page-footer">
