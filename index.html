@@ -3,93 +3,158 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>QA-CSM Drive Roadmap</title>
+<title>QA-CSM Agent Academy Roadmap</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: 'Segoe UI', Arial, sans-serif; background: #f8f7fb; direction: rtl; min-height: 100vh; }
 
- .page-header { background: #653165; color: #fff; text-align: center; padding: 22px 24px 16px; border-bottom: 4px solid #00A4A6; position: sticky; top: 0; z-index: 100; }
+  .page-header { background: #653165; color: #fff; text-align: center; padding: 22px 24px 16px; border-bottom: 4px solid #00A4A6; position: sticky; top: 0; z-index: 100; }
   .page-header h1 { font-size: 20px; font-weight: 600; margin-bottom: 4px; }
   .page-header p  { font-size: 12px; opacity: .75; }
-  .map-wrap { width: 100%; max-width: 900px; margin: 32px auto; padding: 0 16px; }
-  .branches { display: flex; justify-content: center; gap: 24px; }
-  .branch-zone { width: 100%; max-width: 420px; }
+
+  .map-wrap { width: 100%; max-width: 520px; margin: 32px auto; padding: 0 16px; }
+
   .branch-zone { background: #fff; border-radius: 14px; border: 0.5px solid #e0dde8; overflow: hidden; }
-  .branch-head { padding: 10px 14px; color: #fff; display: flex; align-items: center; gap: 8px; }
+  .branch-head { padding: 10px 14px; color: #fff; display: flex; align-items: center; gap: 8px; background: #00838F; }
   .branch-head .icon  { font-size: 15px; }
   .branch-head .label { font-size: 13px; font-weight: 700; }
   .branch-head .count { font-size: 10px; opacity: .75; margin-right: auto; background: rgba(255,255,255,.2); padding: 2px 7px; border-radius: 10px; }
+
   .branch-files { padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; }
-  .file-card { border-radius: 8px; padding: 8px 11px; border: 0.5px solid #e0dde8; background: #fafafa; display: flex; align-items: center; gap: 9px; text-decoration: none; transition: background .15s, border-color .15s; }
+
+  .file-card {
+    border-radius: 8px; padding: 10px 12px;
+    border: 0.5px solid #e0dde8; background: #fafafa;
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none;
+    transition: background .15s, border-color .15s;
+  }
   .file-card:hover { background: #f0f0f0; border-color: #bbb; }
-  .file-card.highlight { border-width: 1.5px; background: #fff; }
-  .file-icon-box { font-size: 15px; flex-shrink: 0; }
+  .file-card.highlight { border-width: 1.5px; border-color: #00A4A6; background: #fff; }
+
+  .file-icon-box { font-size: 18px; flex-shrink: 0; }
   .file-info { flex: 1; min-width: 0; }
-  .file-name { font-size: 11px; font-weight: 600; color: #1a1a2e; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; direction: ltr; text-align: right; }
-  .file-tag  { font-size: 9px; padding: 1px 6px; border-radius: 8px; display: inline-block; margin-top: 3px; }
-  .b-joda  .branch-head { background: #653165; }
-  .b-joda  .file-card.highlight { border-color: #653165; }
-  .b-joda  .ft { background: #EFE5EF; color: #653165; }
-  .b-acad  .branch-head { background: #00838F; }
-  .b-acad  .file-card.highlight { border-color: #00A4A6; }
-  .b-acad  .ft { background: #D9F2F2; color: #005F60; }
-  .b-calls .branch-head { background: #444; }
-  .b-calls .file-card.highlight { border-color: #00A4A6; }
-  .b-calls .ft       { background: #D9F2F2; color: #005F60; }
-  .b-calls .ft.gray  { background: #f0f0f0; color: #555; }
-  .b-cases .branch-head { background: #BA7517; }
-  .b-cases .file-card.highlight { border-color: #EF9F27; }
-  .b-cases .ft { background: #FAEEDA; color: #633806; }
-  .b-profitt .branch-head { background: #1565C0; }
-  .b-profitt .file-card.highlight { border-color: #1976D2; }
-  .b-profitt .ft { background: #DDEEFF; color: #0D3C7A; }
-  .b-other .branch-head { background: #4A5568; }
-  .b-other .file-card.highlight { border-color: #718096; }
-  .b-other .ft { background: #EDF2F7; color: #2D3748; }
-  .page-footer { text-align: center; padding: 20px 16px 32px; font-size: 11px; color: #888; border-top: 0.5px solid #ddd; margin-top: 24px; line-height: 1.8; }
+
+  .file-name {
+    font-size: 12px; font-weight: 700; color: #1a1a2e;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    direction: ltr; text-align: right; margin-bottom: 2px;
+  }
+  .file-desc-ar {
+    font-size: 11px; color: #444; line-height: 1.5; margin-bottom: 2px;
+  }
+  .file-desc-en {
+    font-size: 10px; color: #888; line-height: 1.4; direction: ltr; text-align: right;
+  }
+  .file-tag {
+    font-size: 9px; padding: 1px 6px; border-radius: 8px;
+    display: inline-block; margin-top: 4px;
+    background: #D9F2F2; color: #005F60;
+  }
+  .file-tag.purple { background: #EFE5EF; color: #653165; }
+  .file-tag.amber  { background: #FAEEDA; color: #633806; }
+
+  .page-footer {
+    text-align: center; padding: 20px 16px 32px;
+    font-size: 11px; color: #888;
+    border-top: 0.5px solid #ddd; margin-top: 24px; line-height: 1.8;
+  }
 </style>
 </head>
 <body>
+
 <div class="page-header">
   <h1>QA-CSM Agent Academy Roadmap</h1>
-  <p> اكاديمية موظف نجاح العملاء </p>
+  <p>أكاديمية موظف نجاح العملاء</p>
 </div>
+
 <div class="map-wrap">
-
-  <div class="branches">
-
-    <!-- أكاديمية -->
-    <div class="branch-zone b-acad">
-      <div class="branch-head">
-        <span class="icon">🎓</span>
-        <span class="label">أكاديمية</span>
-        <span class="count">5 ملفات</span>
-      </div>
-      <div class="branch-files">
-        <a class="file-card highlight" href="https://fyousef-2023.github.io/csm-academy/#phone-tip" target="_blank">
-          <div class="file-icon-box">🌐</div>
-          <div class="file-info"><div class="file-name">CSM Academy V.2 — Web</div><span class="file-tag ft">صفحة ويب</span></div>
-        </a>
-        <a class="file-card" href="https://fyousef-2023.github.io/CSM_Stages/" target="_blank">
-          <div class="file-icon-box">🌐</div>
-          <div class="file-info"><div class="file-name">CSM_Stages</div><span class="file-tag ft">صفحة ويب</span></div>
-        </a>
-        <a class="file-card" href="https://fyousef-2023.github.io/-CSM-Call-Checklist/csm_call_checklist.html" target="_blank">
-          <div class="file-icon-box">📋</div>
-          <div class="file-info"><div class="file-name"> CSM Call Checklist</div><span class="file-tag ft">صفحة ويب</span></div>
-        </a>
-        <a class="file-card" href="https://fyousef-2023.github.io/Grubtech_CSM_Guide/" target="_blank">
-          <div class="file-icon-box">🌐</div>
-          <div class="file-info"><div class="file-name">Grubtech_CSM_Guide</div><span class="file-tag ft">صفحة ويب</span></div>
-        </a>
-        <a class="file-card" href="https://docs.google.com/spreadsheets/d/1co1QpR4CCnTBJvsDttQUQs3B9I8LPxhgxUzYT35Ev8U/edit?gid=1234721006#gid=1234721006" target="_blank">
-          <div class="file-icon-box">🎓</div>
-          <div class="file-info"><div class="file-name">CSM_Academy</div><span class="file-tag ft">xlsx · مرجع تدريبي</span></div>
-        </a>
-       
-      </div>
+  <div class="branch-zone">
+    <div class="branch-head">
+      <span class="icon">🎓</span>
+      <span class="label">أكاديمية</span>
+      <span class="count">7 ملفات</span>
     </div>
+    <div class="branch-files">
 
+      <!-- CSM Academy V.2 -->
+      <a class="file-card highlight" href="https://fyousef-2023.github.io/csm-academy/#phone-tip" target="_blank">
+        <div class="file-icon-box">🌐</div>
+        <div class="file-info">
+          <div class="file-name">CSM Academy V.2 — Web</div>
+          <div class="file-desc-ar">المرجعية الكاملة لموظف CSM — المراحل، السكريبتات، ونماذج CRM</div>
+          <div class="file-desc-en">Full CSM reference: stages, call scripts & CRM templates</div>
+          <span class="file-tag">صفحة ويب</span>
+        </div>
+      </a>
+
+      <!-- CSM Stages -->
+      <a class="file-card" href="https://fyousef-2023.github.io/CSM_Stages/" target="_blank">
+        <div class="file-icon-box">🗺️</div>
+        <div class="file-info">
+          <div class="file-name">CSM_Stages</div>
+          <div class="file-desc-ar">دليل المراحل التفاعلي — شو يصير في كل مرحلة وكيف تتعامل معها</div>
+          <div class="file-desc-en">Interactive stage guide — what happens at each stage & how to handle it</div>
+          <span class="file-tag">صفحة ويب</span>
+        </div>
+      </a>
+
+      <!-- CSM Call Checklist -->
+      <a class="file-card" href="https://fyousef-2023.github.io/-CSM-Call-Checklist/csm_call_checklist.html" target="_blank">
+        <div class="file-icon-box">📋</div>
+        <div class="file-info">
+          <div class="file-name">CSM Call Checklist</div>
+          <div class="file-desc-ar">شيك ليست تفاعلية لمراجعة مكالمتك — تابات لكل نوع تواصل مع التاجز</div>
+          <div class="file-desc-en">Interactive call checklist — tabs per interaction type with tags</div>
+          <span class="file-tag">صفحة ويب</span>
+        </div>
+      </a>
+
+      <!-- Grubtech Guide -->
+      <a class="file-card" href="https://fyousef-2023.github.io/Grubtech_CSM_Guide/" target="_blank">
+        <div class="file-icon-box">🍽️</div>
+        <div class="file-info">
+          <div class="file-name">Grubtech_CSM_Guide</div>
+          <div class="file-desc-ar">دليل التعامل مع عملاء Grubtech — خصوصياتهم وكيف تخدمهم صح</div>
+          <div class="file-desc-en">Guide for handling Grubtech client accounts & their specific needs</div>
+          <span class="file-tag">صفحة ويب</span>
+        </div>
+      </a>
+
+      <!-- CSM Academy xlsx -->
+      <a class="file-card" href="https://docs.google.com/spreadsheets/d/1co1QpR4CCnTBJvsDttQUQs3B9I8LPxhgxUzYT35Ev8U/edit?gid=1234721006#gid=1234721006" target="_blank">
+        <div class="file-icon-box">🎓</div>
+        <div class="file-info">
+          <div class="file-name">CSM_Academy</div>
+          <div class="file-desc-ar">شيت الأكاديمية التفصيلي — المراحل والمراحل الفرعية بصيغتها الأخيرة</div>
+          <div class="file-desc-en">Detailed academy sheet — all stages & sub-stages latest version</div>
+          <span class="file-tag amber">xlsx · مرجع تدريبي</span>
+        </div>
+      </a>
+
+      <!-- QA Scoring Criteria -->
+      <a class="file-card highlight" href="https://fyousef-2023.github.io/qa_csm_quality_guide/" target="_blank">
+        <div class="file-icon-box">🎯</div>
+        <div class="file-info">
+          <div class="file-name">QA_CSM_Scoring_Criteria</div>
+          <div class="file-desc-ar">وش بنركّز عليه في مكالمتك — شرح مبسّط لنقاط الجودة ولماذا كل نقطة مهمة</div>
+          <div class="file-desc-en">A simple, friendly guide to what we look at in your calls and why</div>
+          <span class="file-tag purple">صفحة ويب · معايير الجودة</span>
+        </div>
+      </a>
+
+      <!-- SOP Builder -->
+      <a class="file-card" href="https://rewaa-cx-portal-frontend-3u9n.onrender.com/sop-builder/" target="_blank">
+        <div class="file-icon-box">📚</div>
+        <div class="file-info">
+          <div class="file-name">SOP — إجراءات العمل الموحّدة</div>
+          <div class="file-desc-ar">مرجع الحالات والإجراءات الموحّدة — كيف تتعامل مع كل سيناريو بشكل صحيح</div>
+          <div class="file-desc-en">Standard operating procedures — the right way to handle every scenario</div>
+          <span class="file-tag purple">صفحة ويب · SOPs</span>
+        </div>
+      </a>
+
+    </div>
   </div>
 
   <div class="page-footer">
